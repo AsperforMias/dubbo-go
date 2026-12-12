@@ -1,0 +1,48 @@
+name: Bench Probe
+
+on:
+  push:
+    branches:
+      - AsperforMias/bench-probe-3950
+
+permissions:
+  contents: write
+
+jobs:
+  stream:
+    name: Stream (run ${{ matrix.run }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-go
+      - name: Machine
+        run: |
+          mkdir -p /tmp/pub
+          { nproc; lscpu; go version; uname -a; } | tee /tmp/pub/machine.txt
+      - name: Stream
+        working-directory: tools/benchmark
+        env:
+          SWEEP: "200 800 2000 4000"
+        run: |
+          for fw in dubbo-go grpc; do
+            ./scripts/run_stream.sh $fw --profile-dir profiles > stream-$fw.log 2>&1 || { tail -80 stream-$fw.log; exit 1; }
+            grep -E '\] (dubbo-go|grpc)_generate|\[STREAM\]|Bottleneck' stream-$fw.log | sed 's/.*\[STREAM\]/[STREAM]/;s/.*\[INFO\] //'
+          done
+          for f in profiles/*server*.pprof; do echo "==== $f"; go tool pprof -top -nodecount=35 "$f" 2>/dev/null | head -45; done > pprof-top.txt || true
+          mkdir -p /tmp/pub && cp -r data logs profiles stream-*.log pprof-top.txt /tmp/pub/
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/pub
+          git init -q -b r
+          git add -A
+          git -c user.name=probe -c user.email=probe@example.invalid commit -qm "probe results"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "r:refs/heads/probe-results/stream2-${{ github.run_id }}-${{ matrix.run }}"
