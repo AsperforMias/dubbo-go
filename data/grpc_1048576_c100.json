@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "grpc_1048576_c100",
+  "timestamp": "2026-12-15T11:29:32Z",
+  "params": {
+    "framework": "grpc",
+    "call_mode": "unary",
+    "load": "closed",
+    "serialization": "protobuf",
+    "compression": "none",
+    "payload_size": 1048576,
+    "concurrency": 100,
+    "warmup": "15s",
+    "duration": "30s",
+    "timeout": "30s"
+  },
+  "env": {
+    "go_version": "go1.25.0",
+    "goos": "linux",
+    "goarch": "amd64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "host_cpus": 4,
+    "num_cpu": 2,
+    "gomaxprocs": 2,
+    "git_sha": "7f9e201931c36e473ddeab5f7644d32fb3c1ac69",
+    "runner": "GitHub Actions 1000001117 ubuntu26 20261129.15.1"
+  },
+  "result": {
+    "qps": 666.8333333333334,
+    "window_start": "2026-12-15T11:29:47.026661016Z",
+    "window_seconds": 30,
+    "success": 20005,
+    "failure": 0,
+    "dropped": 0,
+    "total": 20005,
+    "success_rate": 100,
+    "latency_ms": {
+      "min": 10.972104,
+      "avg": 149.800975,
+      "p50": 152.36476,
+      "p90": 210.368488,
+      "p95": 223.477345,
+      "p99": 246.657383,
+      "p999": 276.054433,
+      "max": 297.107872
+    },
+    "client": {
+      "cpu_cores": 1.4407577831597083,
+      "cpu_util": 0.7203788915798541,
+      "gomaxprocs": 2,
+      "sched_latency_p99_ms": 16.777216000000003,
+      "goroutines": 114,
+      "rss_mb": 444.78125
+    },
+    "server": {
+      "cpu_cores": 1.436747028297939,
+      "cpu_util": 0.7183735141489695,
+      "gomaxprocs": 2,
+      "rss_mb": 436.07421875
+    },
+    "bottleneck": {
+      "bottleneck": "neither",
+      "reason": "client 72% and server 72% of their CPU allotment; look for contention or blocking: start the server with --mutex-profile-fraction and --block-profile-rate and rerun with --profile-dir"
+    }
+  }
+}

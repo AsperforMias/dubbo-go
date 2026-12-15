@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "dubbo-java_128_c100",
+  "timestamp": "2026-12-15T11:12:34Z",
+  "params": {
+    "framework": "dubbo-java",
+    "call_mode": "unary",
+    "load": "closed",
+    "serialization": "protobuf",
+    "compression": "none",
+    "payload_size": 128,
+    "concurrency": 100,
+    "warmup": "15s",
+    "duration": "30s",
+    "timeout": "30s"
+  },
+  "env": {
+    "go_version": "go1.25.0",
+    "goos": "linux",
+    "goarch": "amd64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "host_cpus": 4,
+    "num_cpu": 2,
+    "gomaxprocs": 2,
+    "git_sha": "7f9e201931c36e473ddeab5f7644d32fb3c1ac69",
+    "runner": "GitHub Actions 1000001117 ubuntu26 20261129.15.1"
+  },
+  "result": {
+    "qps": 19794,
+    "window_start": "2026-12-15T11:12:49.948502187Z",
+    "window_seconds": 30,
+    "success": 593820,
+    "failure": 0,
+    "dropped": 0,
+    "total": 593820,
+    "success_rate": 100,
+    "latency_ms": {
+      "min": 0.116338,
+      "avg": 5.050087,
+      "p50": 4.219284,
+      "p90": 7.656988,
+      "p95": 8.181662,
+      "p99": 9.723334,
+      "p999": 13.175929,
+      "max": 18.945257
+    },
+    "client": {
+      "cpu_cores": 1.9023407714162286,
+      "cpu_util": 0.9511703857081143,
+      "gomaxprocs": 2,
+      "sched_latency_p99_ms": 1.572864,
+      "goroutines": 221,
+      "rss_mb": 66.36328125
+    },
+    "server": {
+      "cpu_cores": 0.9933080244083031,
+      "cpu_util": 0.49665401220415156,
+      "gomaxprocs": 2,
+      "rss_mb": 308.265625
+    },
+    "bottleneck": {
+      "bottleneck": "client",
+      "reason": "client CPU 1.90 of 2 cores"
+    }
+  }
+}

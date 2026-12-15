@@ -1,0 +1,7 @@
+2026-12-15T11:13:26.126Z	[34mINFO[0m	grpc/main.go:83	========================================
+2026-12-15T11:13:26.126Z	[34mINFO[0m	grpc/main.go:84	      gRPC Benchmark Server
+2026-12-15T11:13:26.126Z	[34mINFO[0m	grpc/main.go:85	========================================
+2026-12-15T11:13:26.126Z	[34mINFO[0m	grpc/main.go:86	[INFO] Port:          50051
+2026-12-15T11:13:26.126Z	[34mINFO[0m	grpc/main.go:106	[INFO] Server started, listening on: 127.0.0.1:50051
+2026-12-15T11:14:14.364Z	[34mINFO[0m	grpc/main.go:112	[INFO] Stopping server...
+2026-12-15T11:14:14.364Z	[34mINFO[0m	grpc/main.go:114	[INFO] Server stopped

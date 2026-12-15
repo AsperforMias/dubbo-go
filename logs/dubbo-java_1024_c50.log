@@ -1,0 +1,1311 @@
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:648	========================================
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:649	       Dubbo-Go Benchmark Client
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:650	========================================
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:651	Framework:         dubbo-java
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:655	Payload Size:      1024 bytes
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:657	Serialization:     protobuf
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:658	Compression:       none
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:659	Call Mode:         unary
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:666	Load:              closed, concurrency 50
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:672	Warmup Duration:   15s
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:673	Test Duration:     30s
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:678	Server PID:        10319
+2026-12-15T11:15:15.511Z	[34mINFO[0m	client/main.go:680	========================================
+2026-12-15T11:15:15.512Z	[34mINFO[0m	client/action.go:62	URL specified explicitly tri://127.0.0.1:20001/benchmark.BenchmarkService
+2026-12-15T11:15:15.512Z	[34mINFO[0m	triple/triple.go:198	[Triple] refer service: tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version=
+2026-12-15T11:15:15.512Z	[34mINFO[0m	script/router.go:208	[Router][Script] Config center does not start, Script router will not be enabled
+2026-12-15T11:15:15.512Z	[34mINFO[0m	tag/router.go:111	[Router][Tag] Config center does not start, Tag router will not be enabled
+2026-12-15T11:15:15.512Z	[34mINFO[0m	condition/dynamic_router.go:404	[Router][Condition] Config center does not start, Condition router will not be enabled
+2026-12-15T11:15:15.512Z	[34mINFO[0m	condition/dynamic_router.go:471	[Router][Condition] Config center does not start, Condition router will not be enabled
+2026-12-15T11:15:15.512Z	[34mINFO[0m	client/main.go:380	[INFO] System monitor started, monitoring PID: 10319
+2026-12-15T11:15:15.513Z	[34mINFO[0m	client/main.go:333	[INFO] Starting benchmark...
+2026-12-15T11:15:15.513Z	[34mINFO[0m	engine/engine.go:79	[INFO] Starting warmup...
+2026-12-15T11:15:30.513Z	[34mINFO[0m	engine/engine.go:93	[INFO] Warmup completed, starting benchmark...
+2026-12-15T11:16:00.513Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.513Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.513Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.514Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.515Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[31mERROR[0m	failover/cluster_invoker.go:131	[Cluster][Failover] invoke failed after retries, method=UnaryCall service=benchmark.BenchmarkService retries=2 providers=3/1 registry=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version= consumer=10.1.0.173 version=3.3.2 lastErr=canceled: context canceled
+dubbo.apache.org/dubbo-go/v3/cluster/cluster/failover.(*failoverClusterInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/failover/cluster_invoker.go:131
+dubbo.apache.org/dubbo-go/v3/filter/otel/trace.(*clusterInterceptor).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/filter/otel/trace/cluster_interceptor.go:79
+dubbo.apache.org/dubbo-go/v3/cluster/cluster.(*InterceptorInvoker).Invoke
+	/home/runner/work/dubbo-go/dubbo-go/cluster/cluster/interceptor_invoker.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).call
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:84
+dubbo.apache.org/dubbo-go/v3/client.(*Connection).CallUnary
+	/home/runner/work/dubbo-go/dubbo-go/client/client.go:88
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/proto.(*TripleBenchmarkServiceImpl).UnaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/proto/benchmark.triple.go:76
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).unaryCall
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:82
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/clients.(*DubboGoClient).Call
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/clients/dubbo_client.go:77
+main.benchmarkCall.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/main.go:348
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).worker
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:132
+dubbo.apache.org/dubbo-go/v3/tools/benchmark/client/engine.(*Engine).Run.func1
+	/home/runner/work/dubbo-go/dubbo-go/tools/benchmark/client/engine/engine.go:86
+sync.(*WaitGroup).Go.func1
+	/opt/hostedtoolcache/go/1.25.0/x64/src/sync/waitgroup.go:239
+2026-12-15T11:16:00.516Z	[34mINFO[0m	engine/engine.go:111	[INFO] Benchmark completed
+2026-12-15T11:16:00.579Z	[34mINFO[0m	client/main.go:485	
+========================================
+          Benchmark Report
+========================================
+QPS:             18371.17
+Success Rate:    100.00%
+Total Requests:  551135
+Success:         551135
+Failure:         0
+----------------------------------------
+Latency(ms):
+  Min:           0.13
+  Avg:           2.72
+  P50:           2.28
+  P90:           4.72
+  P95:           5.25
+  P99:           6.22
+  P99.9:         7.98
+  Max:           14.68
+========================================
+2026-12-15T11:16:00.579Z	[34mINFO[0m	client/main.go:490	[INFO] Bottleneck: client (client CPU 1.85 of 2 cores)
+2026-12-15T11:16:00.579Z	[34mINFO[0m	client/main.go:390	
+System Resource Usage:
+  Avg CPU Usage:   123.42%
+  Memory Peak:     319.95 MB
+
+2026-12-15T11:16:00.580Z	[34mINFO[0m	client/main.go:407	[INFO] Test results saved to: data/dubbo-java_1024_c50.json
+2026-12-15T11:16:00.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:201	[GracefulShutdown] mark closing state.
+2026-12-15T11:16:00.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:249	[GracefulShutdown] unregister exported services from registries.
+2026-12-15T11:16:00.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:267	[GracefulShutdown] notify long connection consumers.
+2026-12-15T11:16:00.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:296	[GracefulShutdown] notify tri completed
+2026-12-15T11:16:00.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:340	[GracefulShutdown] keep waiting and accept new requests for a short time. 
+2026-12-15T11:16:03.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:370	[GracefulShutdown] keep waiting until sending/accepting requests finish or timeout. 
+2026-12-15T11:16:03.580Z	[34mINFO[0m	graceful_shutdown/shutdown.go:392	[GracefulShutdown] destroy protocols. 
+2026-12-15T11:16:03.580Z	[34mINFO[0m	triple/triple.go:203	[Triple] TripleProtocol destroy.
+2026-12-15T11:16:03.581Z	[34mINFO[0m	base/base_invoker.go:116	[Protocol][Invoker] destroy invoker, url=tri://127.0.0.1:20001/benchmark.BenchmarkService?IDL-mode=&app.version=&application=dubbo.io&async=false&bean.name=benchmark.BenchmarkService&cluster=failover&compression=none&config.tracing=&environment=&generic=&group=&interface=benchmark.BenchmarkService&keep-alive-interval=&keep-alive-timeout=&loadbalance=&max-call-recv-msg-size=16MiB&max-call-send-msg-size=16MiB&metadata-type=local&module=sample&name=dubbo.io&organization=dubbo-go&owner=dubbo-go&peer=true&provided-by=&reference.filter=cshutdown&registry.role=0&release=dubbo-golang-3.3.2&retries=&serialization=protobuf&side=consumer&sticky=false&timeout=3s&timestamp=1797333315&version=
+2026-12-15T11:16:03.581Z	[34mINFO[0m	graceful_shutdown/shutdown.go:416	[GracefulShutdown] execute the custom callbacks.
