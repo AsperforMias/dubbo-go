@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "grpc_16384_c100",
+  "timestamp": "2026-12-15T11:24:00Z",
+  "params": {
+    "framework": "grpc",
+    "call_mode": "unary",
+    "load": "closed",
+    "serialization": "protobuf",
+    "compression": "none",
+    "payload_size": 16384,
+    "concurrency": 100,
+    "warmup": "15s",
+    "duration": "30s",
+    "timeout": "30s"
+  },
+  "env": {
+    "go_version": "go1.25.0",
+    "goos": "linux",
+    "goarch": "amd64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "host_cpus": 4,
+    "num_cpu": 2,
+    "gomaxprocs": 2,
+    "git_sha": "7f9e201931c36e473ddeab5f7644d32fb3c1ac69",
+    "runner": "GitHub Actions 1000001116 ubuntu26 20261129.15.1"
+  },
+  "result": {
+    "qps": 35174.13333333333,
+    "window_start": "2026-12-15T11:24:15.622379307Z",
+    "window_seconds": 30,
+    "success": 1055224,
+    "failure": 0,
+    "dropped": 0,
+    "total": 1055224,
+    "success_rate": 100,
+    "latency_ms": {
+      "min": 0.114754,
+      "avg": 2.84046,
+      "p50": 2.612761,
+      "p90": 4.338934,
+      "p95": 4.868123,
+      "p99": 6.292852,
+      "p999": 8.858131,
+      "max": 15.393178
+    },
+    "client": {
+      "cpu_cores": 1.5681564142212048,
+      "cpu_util": 0.7840782071106024,
+      "gomaxprocs": 2,
+      "sched_latency_p99_ms": 2.62144,
+      "goroutines": 114,
+      "rss_mb": 81.4765625
+    },
+    "server": {
+      "cpu_cores": 1.6791900013180712,
+      "cpu_util": 0.8395950006590356,
+      "gomaxprocs": 2,
+      "rss_mb": 42.6484375
+    },
+    "bottleneck": {
+      "bottleneck": "server",
+      "reason": "probably: server CPU 84% of its allotment (client 78%), below the 90% saturation mark"
+    }
+  }
+}

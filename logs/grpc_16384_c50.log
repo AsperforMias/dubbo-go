@@ -1,0 +1,45 @@
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:648	========================================
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:649	       Dubbo-Go Benchmark Client
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:650	========================================
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:651	Framework:         grpc
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:655	Payload Size:      16384 bytes
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:657	Serialization:     protobuf
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:658	Compression:       none
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:659	Call Mode:         unary
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:666	Load:              closed, concurrency 50
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:672	Warmup Duration:   15s
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:673	Test Duration:     30s
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:678	Server PID:        11098
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:680	========================================
+2026-12-15T11:21:21.219Z	[34mINFO[0m	client/main.go:380	[INFO] System monitor started, monitoring PID: 11098
+2026-12-15T11:21:21.220Z	[34mINFO[0m	client/main.go:333	[INFO] Starting benchmark...
+2026-12-15T11:21:21.220Z	[34mINFO[0m	engine/engine.go:79	[INFO] Starting warmup...
+2026-12-15T11:21:36.220Z	[34mINFO[0m	engine/engine.go:93	[INFO] Warmup completed, starting benchmark...
+2026-12-15T11:22:06.221Z	[34mINFO[0m	engine/engine.go:111	[INFO] Benchmark completed
+2026-12-15T11:22:06.323Z	[34mINFO[0m	client/main.go:485	
+========================================
+          Benchmark Report
+========================================
+QPS:             33146.87
+Success Rate:    100.00%
+Total Requests:  994406
+Success:         994406
+Failure:         0
+----------------------------------------
+Latency(ms):
+  Min:           0.06
+  Avg:           1.51
+  P50:           1.34
+  P90:           2.41
+  P95:           2.77
+  P99:           3.58
+  P99.9:         5.21
+  Max:           11.97
+========================================
+2026-12-15T11:22:06.323Z	[34mINFO[0m	client/main.go:490	[INFO] Bottleneck: server (probably: server CPU 82% of its allotment (client 76%), below the 90% saturation mark)
+2026-12-15T11:22:06.323Z	[34mINFO[0m	client/main.go:390	
+System Resource Usage:
+  Avg CPU Usage:   157.62%
+  Memory Peak:     37.96 MB
+
+2026-12-15T11:22:06.324Z	[34mINFO[0m	client/main.go:407	[INFO] Test results saved to: data/grpc_16384_c50.json

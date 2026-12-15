@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "dubbo-go_1048576_c50",
+  "timestamp": "2026-12-15T11:24:49Z",
+  "params": {
+    "framework": "dubbo-go",
+    "call_mode": "unary",
+    "load": "closed",
+    "serialization": "protobuf",
+    "compression": "none",
+    "payload_size": 1048576,
+    "concurrency": 50,
+    "warmup": "15s",
+    "duration": "30s",
+    "timeout": "30s"
+  },
+  "env": {
+    "go_version": "go1.25.0",
+    "goos": "linux",
+    "goarch": "amd64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "host_cpus": 4,
+    "num_cpu": 2,
+    "gomaxprocs": 2,
+    "git_sha": "7f9e201931c36e473ddeab5f7644d32fb3c1ac69",
+    "runner": "GitHub Actions 1000001116 ubuntu26 20261129.15.1"
+  },
+  "result": {
+    "qps": 593.5333333333333,
+    "window_start": "2026-12-15T11:25:04.784203239Z",
+    "window_seconds": 30,
+    "success": 17806,
+    "failure": 0,
+    "dropped": 0,
+    "total": 17806,
+    "success_rate": 100,
+    "latency_ms": {
+      "min": 1.818753,
+      "avg": 84.176115,
+      "p50": 73.102995,
+      "p90": 158.899641,
+      "p95": 189.636233,
+      "p99": 251.89804,
+      "p999": 343.508616,
+      "max": 426.816419
+    },
+    "client": {
+      "cpu_cores": 1.284011727242004,
+      "cpu_util": 0.642005863621002,
+      "gomaxprocs": 2,
+      "sched_latency_p99_ms": 0.65536,
+      "goroutines": 113,
+      "rss_mb": 269.31640625
+    },
+    "server": {
+      "cpu_cores": 1.38448282263411,
+      "cpu_util": 0.692241411317055,
+      "gomaxprocs": 2,
+      "rss_mb": 176.3515625
+    },
+    "bottleneck": {
+      "bottleneck": "neither",
+      "reason": "client 64% and server 69% of their CPU allotment; look for contention or blocking: start the server with --mutex-profile-fraction and --block-profile-rate and rerun with --profile-dir"
+    }
+  }
+}
