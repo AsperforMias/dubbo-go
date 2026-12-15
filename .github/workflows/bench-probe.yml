@@ -1,0 +1,84 @@
+name: Bench Probe
+
+on:
+  push:
+    branches:
+      - AsperforMias/bench-probe-3963
+
+permissions:
+  contents: write
+
+jobs:
+  unary:
+    name: Unary (run ${{ matrix.run }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-go
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Machine
+        run: |
+          mkdir -p /tmp/pub
+          { nproc; lscpu; go version; java -version 2>&1; uname -a; git rev-parse HEAD; } | tee /tmp/pub/machine.txt
+      - name: Build
+        working-directory: tools/benchmark
+        run: |
+          (cd server/dubbo-go && go build -o benchmark-dubbo-go .)
+          (cd server/grpc && go build -o benchmark-grpc .)
+          (cd server/dubbo-java && mvn -B -q clean package -DskipTests)
+          (cd client && go build -o benchmark-client .)
+      - name: Unary matrix
+        working-directory: tools/benchmark
+        run: |
+          set -euo pipefail
+          source scripts/common.sh
+          ncpu=$(awk -F, '{print NF}' <<< "$SERVER_CPUS")
+          mkdir -p data logs
+          sha=$(git rev-parse HEAD)
+          for size in 128 1024 16384 1048576; do
+            for c in 50 100; do
+              for fw in dubbo-go dubbo-java grpc; do
+                case $fw in
+                  dubbo-go) port=20000; cmd=(./server/dubbo-go/benchmark-dubbo-go --serialization protobuf --compression none --port $port) ;;
+                  grpc) port=50051; cmd=(./server/grpc/benchmark-grpc --port $port) ;;
+                  dubbo-java) port=20001; cmd=(java -jar server/dubbo-java/target/benchmark-dubbo-java.jar) ;;
+                esac
+                name="${fw}_${size}_c${c}"
+                "${SERVER_PIN[@]}" "${cmd[@]}" > "logs/$name.server.log" 2>&1 &
+                spid=$!
+                wait_for_port $port || { tail -50 "logs/$name.server.log"; exit 1; }
+                sleep 2
+                "${CLIENT_PIN[@]}" ./client/benchmark-client --framework $fw --payload $size \
+                  --serialization protobuf --compression none --mode unary --load closed \
+                  --concurrency $c --warmup 15s --duration 30s \
+                  --pid $spid --server-cpus "$ncpu" --git-sha "$sha" \
+                  --name "$name" --output data > "logs/$name.log" 2>&1 \
+                  || { tail -40 "logs/$name.log"; }
+                kill $spid 2>/dev/null || true
+                wait $spid 2>/dev/null || true
+                sleep 1
+                jq -r --arg n "$name" '"\($n) qps=\(.result.qps|floor) p99=\(.result.latency_ms.p99) ok=\(.result.success_rate) srvcpu=\(.result.server.cpu_cores) srvrss=\(.result.server.rss_mb) bn=\(.result.bottleneck.bottleneck)"' "data/$name.json" || echo "$name no result"
+              done
+            done
+          done | tee summary.txt
+          cp -r data logs summary.txt /tmp/pub/
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/pub
+          git init -q -b r
+          git add -A
+          git -c user.name=probe -c user.email=probe@example.invalid commit -qm "probe results"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "r:refs/heads/probe-results/unary-${{ github.run_id }}-${{ matrix.run }}"
